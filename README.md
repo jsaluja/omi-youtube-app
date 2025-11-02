@@ -71,7 +71,7 @@ Omi Device → Omi Platform → HTTP POST /webhook → Flask Server → Queue Co
 - "pause" - Pause video playback
 - "mute" / "unmute" - Audio control
 - "faster" / "slower" - Speed control (0.25x to 2x)
-- "skip 10" / "back 10" - Skip forward/backward 10 seconds
+- "skip 30" / "back 30" - Skip forward/backward 30 seconds
 
 ### Time Navigation
 - "jump to 30 seconds" - Jump to specific timestamp
@@ -81,8 +81,6 @@ Omi Device → Omi Platform → HTTP POST /webhook → Flask Server → Queue Co
 ### In-Video Search
 - "find introduction" - Search for "introduction" in current video transcript
 - "search machine learning" - Search for "machine learning" in transcript
-- "look for conclusion" - Search for "conclusion" in transcript
-- "where is the demo" - Search for "demo" in transcript
 
 ## Webhook Payload Format
 
@@ -105,17 +103,10 @@ This is a standalone Flask server with browser extension that:
 - Uses yt-dlp for YouTube search and transcript extraction (no API keys needed!)
 - No complex ML or databases - lightweight command-line tools
 
-## For Hackathon
-
-This implementation is designed for a 12-hour solo hackathon:
-- ✅ Simple, focused functionality
-- ✅ No complex dependencies
-- ✅ Easy to understand and modify
-- ✅ Works with basic Omi integration
 
 ## How It Works
 
-1. **Voice Command**: Omi sends HTTP POST to `/webhook` with transcript segments
+1. **Voice Command**: Omi Youtube App sends HTTP POST to `/webhook` with transcript segments
 2. **Command Processing**: Server parses voice commands from transcript text
 3. **Command Queue**: Valid commands are added to HTTP queue with timestamps
 4. **Extension Polling**: Chrome extension polls `/commands` every 500ms
